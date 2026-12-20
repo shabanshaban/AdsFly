@@ -28,16 +28,9 @@ git switch build/maven-central
 
 راهنمای رسمی: https://central.sonatype.org/register/namespace/
 
-## ۳. مشخص کردن مجوز کد
+## ۳. مجوز انتشار عمومی
 
-مخزن فعلی LICENSE ندارد؛ در این شاخه هم مجوزی از طرف مالک انتخاب نشده است. مالک باید مجوز مناسب پروژه را مشخص کند، فایل LICENSE را به مخزن اضافه کند و دو مقدار زیر را در gradle.properties اصلی فعال و تکمیل کند:
-
-```properties
-POM_LICENSE_NAME=نام واقعی مجوز انتخاب شده
-POM_LICENSE_URL=نشانی متن همان مجوز
-```
-
-بدون اطلاعات معتبر مجوز، انتشار آماده تایید Central نیست.
+طبق تصمیم مالک مخزن، این نسخه با مجوز Apache-2.0 آماده انتشار عمومی شده است. متن کامل در LICENSE و اطلاعات مجوز در POM تنظیم شده اند. این مجوز استفاده، تغییر و استفاده تجاری را با رعایت شرایط خودش مجاز می کند.
 
 ## ۴. تست روی سیستم برنامه نویس
 
@@ -107,6 +100,23 @@ implementation("io.github.shabanshaban:adsfly-admob:1.0.0")
 
 adsfly همه SDK ها را وارد وابستگی های اپ می کند. برای اپی که فقط یک شبکه تبلیغاتی دارد، ماژول همان شبکه مناسب تر است. مقداردهی اولیه کتابخانه، شناسه های تبلیغاتی و تنظیمات لازم SDK ها همچنان طبق کد نمونه انجام می شود.
 
+## بررسی خودکار و بارگذاری از GitHub Actions
+
+گردش کار Verify Maven publication با تغییر شاخه build/maven-central یا master اجرا می شود. ابتدا شش خروجی را بدون امضا در Maven Local می سازد، POM و Gradle Module Metadata و وابستگی های بین ماژول ها را بررسی می کند و سپس یک اپ مستقل را با یک dependency به adsfly می سازد. این اپ از پروژه های داخلی وابستگی نمی گیرد؛ ورودی آن فقط خروجی منتشر شده در Maven Local است. این بررسی به توکن انتشار یا کلید امضا نیاز ندارد.
+
+پس از آماده شدن کلید امضا و توکن Central، این چهار Repository Secret را در GitHub تنظیم کنید:
+
+| Secret | مقدار |
+| --- | --- |
+| MAVEN_CENTRAL_USERNAME | username توکن Central Portal |
+| MAVEN_CENTRAL_PASSWORD | password توکن Central Portal |
+| SIGNING_KEY | کلید خصوصی GPG به شکل ASCII-armored، با تمام خط ها |
+| SIGNING_PASSWORD | رمز کلید، در صورتی که کلید رمز دارد |
+
+کلید عمومی GPG باید مطابق راهنمای Sonatype در keyserver در دسترس باشد. Secret ها را در کد، issue، PR یا پیام چت قرار ندهید.
+
+پس از Merge شدن workflow، در Actions گردش کار Verify Maven publication را باز کنید و Run workflow را بزنید. با فعال کردن گزینه Upload a signed deployment، پس از موفق شدن بررسی ها، خروجی امضا شده در Central Portal بارگذاری می شود. انتشار نهایی همچنان با Publish در Portal انجام می شود؛ اجرای عادی workflow فقط بررسی است.
+
 ## ۶. توکن انتشار و امضای GPG
 
 در Central Portal، بخش حساب، یک User Token بسازید. username/password توکن با رمز ورود به سایت فرق دارد.
@@ -143,7 +153,7 @@ signing.secretKeyRingFile=C:/Users/YOUR_USER/.gradle/adsfly-signing.gpg
 
 ## وضعیت آماده سازی
 
-قالب TOML، XML ماژول جدید و یکتا بودن شناسه ماژول ها بررسی شده است. Build اندروید، تولید واقعی POM، امضا و دانلود در پروژه مصرف کننده باید روی سیستم دارای Android SDK اجرا و تایید شوند. آماده شدن این شاخه به معنی انتشار در Maven Central نیست.
+نتیجه Build و بررسی خروجی واقعی در گردش کار Verify Maven publication در GitHub Actions ثبت می شود. امضا و بارگذاری نیازمند Secret های مالک انتشار است. تا پیش از Publish در Central Portal، کتابخانه در Maven Central منتشر نشده است.
 
 منابع:
 
