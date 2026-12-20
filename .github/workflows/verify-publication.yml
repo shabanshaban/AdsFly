@@ -40,7 +40,12 @@ jobs:
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           accept-android-sdk-licenses: false
-          packages: 'platform-tools platforms;android-37'
+          packages: 'platform-tools'
+
+      - name: Install Android platform with Android CLI
+        run: |
+          android sdk list --all "platforms/*"
+          android sdk install platforms/android-37 build-tools/36.0.0
 
       - name: Set up Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
