@@ -4,11 +4,28 @@ A modular Android advertising library with AdMob, Tapsell, Yandex and Google UMP
 
 This repository is a fork of [alirezaseilsepor/AdsFly](https://github.com/alirezaseilsepor/AdsFly). The original source and commit history are retained.
 
-## Maven Central preparation
+## Installation
 
-Publication is being prepared under the `io.github.shabanshaban` namespace. The coordinates below are planned and are **not published yet**. The namespace has been verified and this fork is licensed under Apache-2.0. Signing and a successful publication build must be completed before the first release.
+AdsFly `1.0.0` is available from [Maven Central](https://repo.maven.apache.org/maven2/io/github/shabanshaban/adsfly/1.0.0/) under the `io.github.shabanshaban` namespace.
 
-After publication, add the bundle to your app:
+In your project's `settings.gradle.kts`, make sure these dependency repositories are configured. The Yandex repository supplies the Yandex provider's SDK dependencies:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://ads.maven.yandex.net/") {
+            content {
+                includeGroup("com.yandex.android")
+                includeGroupAndSubgroups("com.yandex.ads")
+            }
+        }
+    }
+}
+```
+
+Add the bundle to your app:
 
 ```kotlin
 dependencies {
