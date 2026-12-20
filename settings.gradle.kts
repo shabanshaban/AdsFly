@@ -56,3 +56,6 @@ include(":xAdsFly-admob")
 include(":xAdsFly-tapsell")
 include(":xAdsFly-yandex")
 include(":xAdsFly-ump")
+
+// Convenience dependency that includes every AdsFly provider.
+include(":adsfly")
