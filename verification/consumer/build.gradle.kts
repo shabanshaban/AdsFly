@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -16,6 +17,11 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    buildFeatures {
+        compose = true
+    }
+    // Compile the actual copyable documentation examples against Maven artifacts.
+    sourceSets.getByName("main").java.srcDir("../../docs/examples/kotlin")
 }
 
 val publicationProperties = Properties().apply {
@@ -27,4 +33,10 @@ dependencies {
         "${publicationProperties.getProperty("GROUP")}:adsfly:" +
             publicationProperties.getProperty("VERSION_NAME")
     )
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.material3)
+    implementation("androidx.fragment:fragment-ktx:1.9.1")
 }
+

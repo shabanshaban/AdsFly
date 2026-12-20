@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name="dev.adsfly.examples.AdsExampleApplication"
+        android:label="AdsFly example"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Use your own AdMob App ID with Privacy & messaging configured for UMP. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="YOUR_ADMOB_APP_ID" />
+
+        <!-- Replace BannerActivity with AdFormatsActivity or ComposeActivity to try those. -->
+        <activity
+            android:name="dev.adsfly.examples.BannerActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
