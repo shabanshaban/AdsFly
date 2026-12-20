@@ -17,8 +17,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: publication-${{ github.ref }}
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_to_maven_central && format('publication-upload-{0}', github.ref) || format('publication-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   verify:
