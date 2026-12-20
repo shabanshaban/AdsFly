@@ -1,0 +1,82 @@
+name: Verify Maven publication
+
+on:
+  push:
+    branches:
+      - master
+      - build/maven-central
+  workflow_dispatch:
+    inputs:
+      upload_to_maven_central:
+        description: Upload a signed deployment to Central Portal for manual release
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_to_maven_central && format('publication-upload-{0}', github.ref) || format('publication-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          accept-android-sdk-licenses: false
+          packages: 'platform-tools'
+
+      - name: Install Android platform with Android CLI
+        run: |
+          android sdk list --all "platforms/*"
+          android sdk install platforms/android-37 build-tools/36.0.0
+
+      - name: Set up Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - name: Build release publications in Maven Local
+        run: ./gradlew --no-daemon publishToMavenLocal -PsignAllPublications=false -PmavenCentralPublishing=false
+
+      - name: Check generated publication files and dependencies
+        run: python3 scripts/verify_publication.py
+
+      - name: Compile an independent consumer of the published bundle
+        timeout-minutes: 10
+        run: ./gradlew --no-daemon --max-workers=1 -p verification/consumer assembleDebug --stacktrace --console=plain
+
+      - name: Upload signed deployment to Central Portal
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_to_maven_central
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          for adsfly_required_secret in \
+            ORG_GRADLE_PROJECT_mavenCentralUsername \
+            ORG_GRADLE_PROJECT_mavenCentralPassword \
+            ORG_GRADLE_PROJECT_signingInMemoryKey; do
+            if [ -z "${!adsfly_required_secret}" ]; then
+              echo "::error::Missing publication secret: $adsfly_required_secret"
+              exit 1
+            fi
+          done
+          ./gradlew --no-daemon publishToMavenCentral
