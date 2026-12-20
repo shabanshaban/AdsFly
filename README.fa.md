@@ -31,7 +31,50 @@ dependencyResolutionManagement {
 
 </div>
 
-در `build.gradle.kts` ماژول اپ:
+### پنج ماژول مستقل
+
+در `build.gradle.kts` ماژول اپ، هر کدام از این پنج ماژول را که لازم دارید اضافه کنید:
+
+| ماژول | وابستگی |
+| --- | --- |
+| Core | `implementation("io.github.shabanshaban:adsfly-core:1.0.0")` |
+| AdMob | `implementation("io.github.shabanshaban:adsfly-admob:1.0.0")` |
+| Tapsell | `implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")` |
+| Yandex | `implementation("io.github.shabanshaban:adsfly-yandex:1.0.0")` |
+| UMP | `implementation("io.github.shabanshaban:adsfly-ump:1.0.0")` |
+
+با اضافه کردن هر ماژول سرویس یا UMP، **Core خودکار دریافت می شود**. ماژول های AdMob، تپسل، Yandex و UMP به یکدیگر وابسته نیستند؛ هر کدام Core و وابستگی های خودش را دریافت می کند. Core را هم می توانید به تنهایی اضافه کنید.
+
+مثلا برای **فقط تپسل**:
+
+<div dir="ltr">
+
+```kotlin
+dependencies {
+    implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")
+}
+```
+
+</div>
+
+در Application از `TapsellConfig` استفاده کنید و نتیجه جریان رضایت اپ خودتان را منتقل کنید. اگر ابزار Google UMP را می خواهید، `adsfly-ump` را هم جدا اضافه کنید.
+
+مثلا برای **AdMob و Google UMP** که در راهنمای شروع سریع استفاده شده اند:
+
+<div dir="ltr">
+
+```kotlin
+dependencies {
+    implementation("io.github.shabanshaban:adsfly-admob:1.0.0")
+    implementation("io.github.shabanshaban:adsfly-ump:1.0.0")
+}
+```
+
+</div>
+
+### بسته کامل اختیاری
+
+`adsfly` فقط بسته تجمیعی همان پنج ماژول است. برای دریافت همه سرویس ها با یک خط:
 
 <div dir="ltr">
 
@@ -43,16 +86,7 @@ dependencies {
 
 </div>
 
-این بسته Core، هر سه سرویس تبلیغاتی و ابزار رضایت کاربر Google UMP را شامل می شود. اگر فقط AdMob و UMP لازم دارید، می توانید به جای بسته کامل این دو ماژول را بگیرید:
-
-<div dir="ltr">
-
-```kotlin
-implementation("io.github.shabanshaban:adsfly-admob:1.0.0")
-implementation("io.github.shabanshaban:adsfly-ump:1.0.0")
-```
-
-</div>
+برای نصب انتخابی از شناسه ماژول ها استفاده کنید؛ بسته `adsfly` همه آنها را وارد پروژه می کند. نسخه ماژول های انتخابی را یکسان نگه دارید.
 
 حداقل نسخه اندروید **API 24** است. مثال ها با compileSdk 37، AGP 9.5.3، Gradle 9.6.0 و JDK 25 بررسی می شوند. مثال های View از AndroidX Activity و Core استفاده می کنند؛ مثال Compose به تنظیمات Compose اپ شما نیاز دارد. [جزئیات ابزارها و ماژول ها](README.md#requirements).
 

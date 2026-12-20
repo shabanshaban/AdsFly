@@ -21,6 +21,8 @@
 
 AdsFly puts three advertising networks behind the same interfaces. Configure your placements once, then request a specific network or use an ordered waterfall. Provider adapters handle SDK-specific loading and asset binding; your app controls placement, consent, audience and rewards.
 
+**Five independent modules:** Core · AdMob · Tapsell · Yandex · UMP. The optional `adsfly` bundle combines them.
+
 ```kotlin
 implementation("io.github.shabanshaban:adsfly:1.0.0")
 ```
@@ -66,29 +68,29 @@ dependencyResolutionManagement {
 
 ### 2. Add a dependency
 
-In your app module's **`build.gradle.kts`**:
+AdsFly has **five independent modules**. In your app module's `build.gradle.kts`, add the ones your app needs:
+
+| Module | Dependency | Includes |
+| --- | --- | --- |
+| Core | `implementation("io.github.shabanshaban:adsfly-core:1.0.0")` | Shared API, routing and lifecycle management |
+| AdMob | `implementation("io.github.shabanshaban:adsfly-admob:1.0.0")` | AdMob adapter + core |
+| Tapsell | `implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")` | Tapsell adapter + core |
+| Yandex | `implementation("io.github.shabanshaban:adsfly-yandex:1.0.0")` | Yandex adapter + core |
+| UMP | `implementation("io.github.shabanshaban:adsfly-ump:1.0.0")` | Google UMP consent manager + core |
+
+Every integration module includes **core automatically**. AdMob, Tapsell, Yandex and UMP have no dependencies on the other AdsFly integration modules. Core can also be installed on its own.
+
+For **Tapsell only**:
 
 ```kotlin
 dependencies {
-    implementation("io.github.shabanshaban:adsfly:1.0.0")
+    implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")
 }
 ```
 
-<details>
-<summary>Groovy syntax</summary>
+Configure `TapsellConfig` in your Application and use your app's consent flow. Add `adsfly-ump` separately if you choose `GoogleUmpConsentManager`.
 
-```groovy
-dependencies {
-    implementation 'io.github.shabanshaban:adsfly:1.0.0'
-}
-```
-
-</details>
-
-<details>
-<summary>Only need one network? Choose individual artifacts.</summary>
-
-The bundle includes all three providers and UMP. Individual provider artifacts include core transitively. For the AdMob + UMP examples on this page, you can use:
+For **AdMob + UMP**, as used by the quick start:
 
 ```kotlin
 dependencies {
@@ -97,16 +99,28 @@ dependencies {
 }
 ```
 
-| Artifact | Contents |
-| --- | --- |
-| `adsfly` | Core, AdMob, Tapsell, Yandex and UMP |
-| `adsfly-core` | Public interfaces, routing and lifecycle management |
-| `adsfly-admob` | AdMob adapter + core |
-| `adsfly-tapsell` | Tapsell adapter + core |
-| `adsfly-yandex` | Yandex adapter + core |
-| `adsfly-ump` | Google UMP consent manager + core |
+Use the same version for all AdsFly artifacts, and include only provider classes available in your selected modules.
 
-Use the same version for all AdsFly artifacts. Only include the provider classes available in your chosen dependencies.
+#### Optional all-in-one bundle
+
+The `adsfly` artifact combines the same five modules for apps that want all providers and UMP:
+
+```kotlin
+dependencies {
+    implementation("io.github.shabanshaban:adsfly:1.0.0")
+}
+```
+
+Choosing this bundle adds all five modules. Individual installations use the module dependencies above.
+
+<details>
+<summary>Groovy syntax for the bundle</summary>
+
+```groovy
+dependencies {
+    implementation 'io.github.shabanshaban:adsfly:1.0.0'
+}
+```
 
 </details>
 
