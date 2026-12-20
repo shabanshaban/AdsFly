@@ -1,6 +1,6 @@
 pluginManagement {
     repositories {
-        maven {
+        val myketMirror = maven {
             url = uri("https://maven.myket.ir")
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -16,6 +16,12 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+
+        // Prefer official repositories on GitHub runners; keep the mirror as a fallback.
+        if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+            remove(myketMirror)
+            addLast(myketMirror)
+        }
     }
 }
 plugins {
@@ -24,7 +30,7 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven {
+        val myketMirror = maven {
             url = uri("https://maven.myket.ir")
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -45,6 +51,12 @@ dependencyResolutionManagement {
         }
         maven {
             url = uri("https://jitpack.io")
+        }
+
+        // Prefer official repositories on GitHub runners; keep the mirror as a fallback.
+        if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+            remove(myketMirror)
+            addLast(myketMirror)
         }
     }
 }

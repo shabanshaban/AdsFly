@@ -1,6 +1,6 @@
 pluginManagement {
     repositories {
-        maven {
+        val myketMirror = maven {
             url = uri("https://maven.myket.ir")
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -16,6 +16,12 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+
+        // Prefer official repositories on GitHub runners; keep the mirror as a fallback.
+        if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+            remove(myketMirror)
+            addLast(myketMirror)
+        }
     }
 }
 
@@ -23,7 +29,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         mavenLocal()
-        maven {
+        val myketMirror = maven {
             url = uri("https://maven.myket.ir")
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -40,6 +46,12 @@ dependencyResolutionManagement {
                 includeGroup("com.yandex.android")
                 includeGroupAndSubgroups("com.yandex.ads")
             }
+        }
+
+        // Prefer official repositories on GitHub runners; keep the mirror as a fallback.
+        if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+            remove(myketMirror)
+            addLast(myketMirror)
         }
     }
     versionCatalogs {
