@@ -20,8 +20,11 @@ android {
     buildFeatures {
         compose = true
     }
-    // Compile the actual copyable documentation examples against Maven artifacts.
-    sourceSets.getByName("main").java.srcDir("../../docs/examples/kotlin")
+    // Built-in Kotlin reads extra Kotlin directories from AndroidSourceSet.kotlin.
+    // Compile the actual documentation examples against the Maven artifacts.
+    sourceSets.named("main") {
+        kotlin.directories += "../../docs/examples/kotlin"
+    }
 }
 
 val publicationProperties = Properties().apply {
