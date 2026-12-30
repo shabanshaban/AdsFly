@@ -138,7 +138,7 @@ dependencies {
 | --- | --- |
 | Google Mobile Ads **Next-Gen** | `1.7.0` |
 | Tapsell | `1.4.0` |
-| Yandex Mobile Ads | `8.8.0` |
+| Yandex Mobile Ads | `8.8.1` |
 | Google UMP | `4.0.0` |
 
 See the [version catalog](gradle/libs.versions.toml) and each provider's integration requirements when resolving SDK-version conflicts.
