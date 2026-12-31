@@ -39,7 +39,7 @@ The Maven group `io.github.shabanshaban` is the publication coordinate, not the 
 
 1. Put `mavenCentral()` and `google()` in **dependency-resolution repositories**, not only in `pluginManagement`.
 2. For the bundle/Yandex adapter, add the [Yandex repository](../README.md#installation).
-3. Use the exact coordinates `io.github.shabanshaban:adsfly:1.0.0` and consistent versions for individual modules.
+3. Use the exact coordinates `io.github.shabanshaban:adsfly:1.0.1` and consistent versions for individual modules.
 4. Check connectivity to the repository in the error. A timeout to a regional mirror can stop resolution before a later repository is tried; prefer official repositories where accessible.
 5. If Gradle cached an earlier failed download, retry once with:
 

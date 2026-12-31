@@ -2,7 +2,7 @@
 
 [README](../README.md) · [Complete examples](examples/README.md) · [Troubleshooting](TROUBLESHOOTING.md) · [فارسی](../README.fa.md)
 
-This guide targets **AdsFly 1.0.0**. Public AdsFly types used below are in `com.farad.xadsfly`; Maven coordinates use `io.github.shabanshaban`. Code fragments that use `this`, `bannerHost` or `nativeHost` belong inside your Activity. The linked example files include complete imports, views and lifecycle methods.
+This guide targets **AdsFly 1.0.1**. Public AdsFly types used below are in `com.farad.xadsfly`; Maven coordinates use `io.github.shabanshaban`. Code fragments that use `this`, `bannerHost` or `nativeHost` belong inside your Activity. The linked example files include complete imports, views and lifecycle methods.
 
 ## Configuration
 

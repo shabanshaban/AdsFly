@@ -2,7 +2,7 @@
 
 [Installation](../../README.md#installation) · [Integration guide](../INTEGRATION.md) · [فارسی](../../README.fa.md)
 
-These sources use the public **AdsFly 1.0.0** API and public test ad units. They are compiled as part of the [independent consumer](../../verification/consumer/build.gradle.kts); that project resolves AdsFly from Maven artifacts, not `project(...)` dependencies.
+These sources use the public **AdsFly 1.0.1** API and public test ad units. They are compiled as part of the [independent consumer](../../verification/consumer/build.gradle.kts); that project resolves AdsFly from Maven artifacts, not `project(...)` dependencies.
 
 ## Pick a screen
 
@@ -57,7 +57,7 @@ android {
 }
 
 dependencies {
-    implementation("io.github.shabanshaban:adsfly:1.0.0")
+    implementation("io.github.shabanshaban:adsfly:1.0.1")
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation(platform("androidx.compose:compose-bom:2026.02.01"))

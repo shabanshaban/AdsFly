@@ -6,7 +6,7 @@
 
 [English](README.md) · [مثال های کامل](docs/examples/README.md) · [راهنمای جامع](docs/INTEGRATION.md) · [رفع خطا](docs/TROUBLESHOOTING.md)
 
-نسخه **1.0.0** در Maven Central منتشر شده است. کتابخانه بنر، Native، تبلیغ بین صفحه ای و جایزه ای را پشتیبانی می کند. می توانید یک سرویس مشخص را انتخاب کنید یا اجازه بدهید سرویس ها به ترتیب اولویت امتحان شوند.
+نسخه **1.0.1** با Yandex SDK **8.8.1** برای انتشار آماده می شود. تا زمان انتشار در Maven Central از نسخه منتشر شده **1.0.0** استفاده کنید؛ مثال های نصب زیر برای بعد از انتشار 1.0.1 هستند. کتابخانه بنر، Native، تبلیغ بین صفحه ای و جایزه ای را پشتیبانی می کند. می توانید یک سرویس مشخص را انتخاب کنید یا اجازه بدهید سرویس ها به ترتیب اولویت امتحان شوند.
 
 ## نصب
 
@@ -37,11 +37,11 @@ dependencyResolutionManagement {
 
 | ماژول | وابستگی |
 | --- | --- |
-| Core | `implementation("io.github.shabanshaban:adsfly-core:1.0.0")` |
-| AdMob | `implementation("io.github.shabanshaban:adsfly-admob:1.0.0")` |
-| Tapsell | `implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")` |
-| Yandex | `implementation("io.github.shabanshaban:adsfly-yandex:1.0.0")` |
-| UMP | `implementation("io.github.shabanshaban:adsfly-ump:1.0.0")` |
+| Core | `implementation("io.github.shabanshaban:adsfly-core:1.0.1")` |
+| AdMob | `implementation("io.github.shabanshaban:adsfly-admob:1.0.1")` |
+| Tapsell | `implementation("io.github.shabanshaban:adsfly-tapsell:1.0.1")` |
+| Yandex | `implementation("io.github.shabanshaban:adsfly-yandex:1.0.1")` |
+| UMP | `implementation("io.github.shabanshaban:adsfly-ump:1.0.1")` |
 
 با اضافه کردن هر ماژول سرویس یا UMP، **Core خودکار دریافت می شود**. ماژول های AdMob، تپسل، Yandex و UMP به یکدیگر وابسته نیستند؛ هر کدام Core و وابستگی های خودش را دریافت می کند. Core را هم می توانید به تنهایی اضافه کنید.
 
@@ -51,7 +51,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("io.github.shabanshaban:adsfly-tapsell:1.0.0")
+    implementation("io.github.shabanshaban:adsfly-tapsell:1.0.1")
 }
 ```
 
@@ -65,8 +65,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("io.github.shabanshaban:adsfly-admob:1.0.0")
-    implementation("io.github.shabanshaban:adsfly-ump:1.0.0")
+    implementation("io.github.shabanshaban:adsfly-admob:1.0.1")
+    implementation("io.github.shabanshaban:adsfly-ump:1.0.1")
 }
 ```
 
@@ -80,7 +80,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("io.github.shabanshaban:adsfly:1.0.0")
+    implementation("io.github.shabanshaban:adsfly:1.0.1")
 }
 ```
 
